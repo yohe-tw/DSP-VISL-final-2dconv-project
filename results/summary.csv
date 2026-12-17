@@ -1,0 +1,7 @@
+core,case,outputs,latency,frame_cycles,output_span,idle,blocked,outputs_per_cycle,liberty,area_um2,period_ns,setup_slack_ns,hold_slack_ns,estimated_fmax_mhz
+conv3x3_parallel,random,900,1,900,900,0,0,1.0,sky130_fd_sc_hd__tt_025C_1v80.lib,29192.9984,20.0,12.59603,0.18309,135.063
+conv3x3_parallel,asymmetric,900,1,900,900,0,0,1.0,sky130_fd_sc_hd__tt_025C_1v80.lib,29192.9984,20.0,12.59603,0.18309,135.063
+conv3x3_parallel,zero,900,1,900,900,0,0,1.0,sky130_fd_sc_hd__tt_025C_1v80.lib,29192.9984,20.0,12.59603,0.18309,135.063
+conv3x3_parallel,max,900,1,900,900,0,0,1.0,sky130_fd_sc_hd__tt_025C_1v80.lib,29192.9984,20.0,12.59603,0.18309,135.063
+conv3x3_parallel,min,900,1,900,900,0,0,1.0,sky130_fd_sc_hd__tt_025C_1v80.lib,29192.9984,20.0,12.59603,0.18309,135.063
+conv3x3_parallel,gaps,900,1,1124,1124,224,0,0.800712,sky130_fd_sc_hd__tt_025C_1v80.lib,29192.9984,20.0,12.59603,0.18309,135.063

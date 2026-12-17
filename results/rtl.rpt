@@ -1,0 +1,21 @@
+
+5. Printing statistics.
+
+=== conv3x3_parallel ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       53 wires
+     1014 wire bits
+       52 public wires
+     1013 public wire bits
+        8 ports
+      181 port bits
+       21 cells
+        8   $add_32
+        1   $logic_and_1
+        1   $logic_not_1
+        9   $mul_16
+        1   $sdff_1
+        1   $sdff_32
+
