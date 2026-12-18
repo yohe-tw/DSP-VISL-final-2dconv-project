@@ -1,9 +1,11 @@
 * text=auto
 *.lib -text -diff
 *.v text eol=lf
+*.sv text eol=lf
 *.py text eol=lf
 *.tcl text eol=lf
 *.sdc text eol=lf
 *.ys text eol=lf
+*.ys.in text eol=lf
 *.csv text eol=lf
 docs/references/*.md -text

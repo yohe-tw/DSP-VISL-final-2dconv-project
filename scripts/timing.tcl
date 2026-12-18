@@ -15,3 +15,5 @@ puts "=== Worst hold path ==="
 report_checks -path_delay min -digits 5
 report_worst_slack -max -digits 5
 report_worst_slack -min -digits 5
+puts "=== Electrical violations ==="
+report_check_types -max_slew -max_capacitance -violators -digits 5

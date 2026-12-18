@@ -99,7 +99,7 @@ term[0..8]     0    110      0    111   -128     77      0     41      0
 第 4 層        result = 93 + 118 = 211
 ```
 
-同一層的運算可以同時進行。最長相依鏈經過四次加法，這些都是組合邏輯。從乘法到最後加總的中途沒有暫存器，因此四層加法不等於四拍。後續 pipeline 組可以在層與層之間插入暫存器，再量測 critical path 和 latency 如何改變。
+同一層的運算可以同時進行。最長相依鏈經過四次加法，這些都是組合邏輯。從乘法到最後加總的中途沒有暫存器，因此四層加法不等於四拍。對照 [S2 和 S4](../rtl/common/conv_pipelined.v)，可以看到它們分別在哪些層間插入暫存器，以及如何延遲 valid 對齊結果。
 
 ### 輸出暫存器
 
@@ -107,11 +107,11 @@ term[0..8]     0    110      0    111   -128     77      0     41      0
 
 ## 4．Testbench 怎麼送整張圖、驗證 RTL
 
-在 [tb_conv3x3.sv](../tb/tb_conv3x3.sv) 第 15 到 17 行，dut 是接受測試的核心。時脈每 10 ns 反相一次，週期 20 ns。第 36 到 46 行用 `$readmemh` 載入三個 HEX 檔，將 kernel 打包到 weights，然後結束 reset。
+在 [tb_conv3x3.sv](../tb/tb_conv3x3.sv) 第 16 到 18 行，dut 是接受測試的核心。時脈每 10 ns 反相一次，週期 20 ns。第 39 到 49 行用 `$readmemh` 載入三個 HEX 檔，將 kernel 打包到 weights，然後結束 reset。
 
 ### 地址怎麼算
 
-第 49 到 58 行在下降緣準備下一個 window。
+第 52 到 62 行在下降緣準備下一個 window。下面將 P9 的 `LANES=1`、`lane=0` 代入，省略外圈迴圈。這裡的 LANES 指同時處理幾個輸出點，與 P9 內部的九組乘法器分開計數。
 
 ```systemverilog
 r = sent / OW;
@@ -124,9 +124,9 @@ W=32 是輸入每列寬度，OW=30 是輸出每列寬度。sent=220 時 r=7、c=
 
 ### 何時算真的送出去
 
-- 第 59 到 71 行在上升緣檢查握手。只有 `in_valid && in_ready` 時 sent 才前進。valid 有效而 ready 為低時，held 會鎖住這筆資料供下一拍重試。P1、P3 可用這個介面表達忙碌。
-- 第 72 到 81 行只在 out_valid 為 1 時比較 `out_data` 和 `expected[received]`。任何 X、Z 或不相等都會失敗並列出座標。比對成功才把 **out_data** 寫入 actual.hex。
-- sent 和 received 分開計數，可容納不同延遲。P9 額外檢查 out_valid 等於上一拍是否成功接收。收完 900 筆後另看 16 拍，檢查多餘輸出。
+- 第 63 到 78 行在上升緣檢查握手。只有 `in_valid && in_ready` 時 sent 才前進。valid 有效而 ready 為低時，held 會鎖住這筆資料供下一拍重試。P1、P3 可用這個介面表達忙碌。
+- 第 79 到 91 行只在 out_valid 為 1 時比較 `out_data` 的每個 32-bit 結果與 `expected[received]`。任何 X、Z 或不相等都會失敗並列出座標。比對成功才寫入 actual.hex。
+- sent 和 received 分開計數。P9 的 out_valid 對齊前一拍是否成功接收。各架構都依自己的 latency 和 II 檢查輸出時刻與接收間隔。收完 900 筆後另看 16 拍，檢查多餘輸出。
 
 ### 對照 GTKWave
 
@@ -167,6 +167,11 @@ gtkwave build/conv3x3_parallel/photo_edge/wave.vcd
 1. 換 `--filter identity`。可以預測輸出是原圖去掉四周一圈。再拿剛才的第 221 點確認灰階值是 96。
 2. 用 [top_right.csv](../examples/top_right.csv) 跑一次預設模式，再加 `--convolution` 跑第二次。前者選原圖右上角 X[7,12]=19，後者把權重旋轉 180°，選到左下角 X[9,10]=64。這也能說明為什麼要用不對稱 kernel 測方向。
 
-到這裡就能討論分工。換乘法器數量時改 core 與接收排程，切 pipeline 時同步延遲資料及 valid，研究 memory 時則把 testbench 直接提供完整 window 的工作換成限速供料或 buffer。實驗範圍見 [ablation.md](ablation.md)。
+再用同一張圖對照雙路運算與水平重用。下面這組在 72 bits/cycle 下需要 481 拍。將 `--bits` 改成 24，時間延長到 961 拍。兩次的 actual.csv 和 output.png 皆與前面 P9 的結果逐位元組相同。可在 [系統 testbench](../tb/tb_system.sv) 追蹤供料與等待的週期，再對照[整套實驗結果](ablation.md)。
+
+```powershell
+python scripts/run.py sim --core conv3x3_unfold2 --memory M1 --bits 72 --image examples/camera32.png --filter edge --wave
+Get-Content build/sys_unfold2_m1/72/sim_summary.csv
+```
 
 範例圖片取自 [scikit-image 0.21 的 camera](https://scikit-image.org/docs/0.21.x/api/skimage.data.html#skimage.data.camera)，攝影者 Lav Varshney，CC0。原圖每個 16×16 區塊取平均並四捨五入成整數，形成 [camera32.png](../examples/camera32.png)。組員可直接使用這份 32×32 檔案。

@@ -2,11 +2,15 @@
 
 在同一張 32×32 影像上，比較運算平行度、pipeline 深度和輸入頻寬如何影響面積與吞吐量。核心問題是 **當供料受限時，多放乘法器能增加多少每秒輸出量？**
 
-目前完成 **P9 fully parallel baseline**、NumPy Golden Model、整張影像自動比對，以及 SKY130 的 Yosys 合成與 OpenSTA 時序分析。Testbench 逐點送入完整的 3×3 window，RTL 一次處理一個 window。現有面積和時序只涵蓋運算核心。
+已完成六種核心、三種供料電路、三個輸入頻寬，以及共用的 NumPy、Icarus、Yosys 與 OpenSTA 評估流程。可從[實驗結果](docs/ablation.md)開始，或直接查看[六個核心](results/ablation/cores.csv)與[54 組系統](results/ablation/systems.csv)。
+
+固定 50 MHz、24 bits/cycle 時，逐窗重讀下 P3 和 P9 都約 16.7 Moutputs/s。加入水平重用後，P9 提升到 46.8 Moutputs/s。每張圖都包含從第一筆可讀到最後一點送出的完整週期。
+
+![每個架構在不同輸入頻寬的有效吞吐量](results/ablation/bandwidth.png)
 
 ## 先跑一次
 
-從有這份 README 和 `.git` 的目錄開啟 PowerShell。模擬需要 Python 3.10、NumPy、Pillow 和 Icarus Verilog（iverilog、vvp）。若已有 NumPy 和 Pillow 可直接執行第二行。
+從有這份 README 和 `.git` 的目錄開啟 PowerShell。模擬需要 Python 3.10、NumPy、Pillow 和 Icarus Verilog（iverilog、vvp）。完整報告另使用 Matplotlib。
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -61,7 +65,7 @@ python scripts/run.py sim --image build/conv3x3_parallel/asymmetric/image.csv --
 
 結果放在 `build/conv3x3_parallel/custom/actual.csv`。影像保留 signed INT32 數值，顯示成灰階時再另外縮放。
 
-### 完整評估
+### 單一架構與完整評估
 
 安裝可在終端機呼叫的 Yosys（含 ABC）與 OpenSTA（sta）。[SKY130 HD TT 元件庫](config/sky130/README.md) 已包含在 repo 中。PowerShell 可直接執行以下指令。
 
@@ -83,6 +87,34 @@ Get-Content build/conv3x3_parallel/all_summary.csv
 
 模擬工具也支援 `iverilog`、`vvp` 兩個鍵。若使用作業系統的 PATH，工具需連同所需的執行環境一起設好。各平台都可直接使用 Python 入口。完整評估會先跑模擬，再進行映射、面積統計、時序分析和彙整。
 
+| ID | `--core` 名稱 | 內容 |
+| --- | --- | --- |
+| P1 | conv3x3_fold1 | 共用單一乘法器，九拍一筆 |
+| P3 | conv3x3_fold3 | 三顆乘法器，三拍一筆 |
+| P9 | conv3x3_parallel | 原始基準，預設核心 |
+| S2 | conv3x3_pipe2 | 兩級 pipeline |
+| S4 | conv3x3_pipe4 | 四級 pipeline |
+| U2 | conv3x3_unfold2 | 18 個乘法器，每筆交易兩個輸出 |
+
+不加 `--memory` 時只測核心。加上 M0 逐窗重讀、M1 水平滑窗或 M2 兩列 line buffer，可指定 `--bits 8`、`24`（預設）或 `72`。以下指令依序示範核心、系統與雙路影像處理。
+
+```powershell
+python scripts/run.py sim --core conv3x3_pipe4 --case gaps
+python scripts/run.py all --core conv3x3_fold3 --memory M0 --bits 24
+python scripts/run.py sim --core conv3x3_unfold2 --memory M1 --bits 72 --image examples/camera32.png --wave
+```
+
+最後一條會在 `build/sys_unfold2_m1/72/photo_edge/` 產生 output.png、inspect.html、wave.vcd 以及測試資料。系統的 CSV 在 `build/sys_unfold2_m1/72/sim_summary.csv`。
+
+### 重跑整個研究
+
+```powershell
+python scripts/ablation.py --sim-only
+python scripts/ablation.py --jobs 4
+```
+
+可直接選第二條完成全流程。第一條只跑 360 組 RTL 模擬，結果在 `build/ablation/simulation.json`。第二條會再做 SKY130 映射、系統組合、STA、18 組閘級回歸，更新 [results/ablation](results/ablation/) 的 CSV、原始報告和兩張圖。可用 `--jobs 1` 降低同時執行的工作數。閘級模擬在本機以 OSS CAD Suite 內的 Icarus 14 跑得較快。
+
 ## 固定規格
 
 | 項目 | 組內基準 |
@@ -103,11 +135,11 @@ Get-Content build/conv3x3_parallel/all_summary.csv
 | --- | --- | --- |
 | 平行度 / folding | P1、P3、P9 | 固定理想供料，比較 1、3、9 個乘法器的面積和 cycles/output |
 | Pipeline | P9 的 1、2、4 stages | 固定運算資源，比較 latency、Fmax 和暫存器成本 |
-| Memory | 重讀、sliding window、選做 line buffer | 固定核心，改變每拍可讀位元數與資料重用方式 |
+| Memory | 重讀、sliding window、line buffer | 固定核心，改變每拍可讀位元數與資料重用方式 |
 | 交互實驗 | P3 和 P9 各搭配重讀和滑窗 | 固定 24 bits/cycle，檢查何時增加乘法器仍有收益 |
-| 選做 unfolding | 同時計算相鄰兩點 | 量測第二路的面積與實際供料需求 |
+| Unfolding | 同時計算相鄰兩點 | 量測第二路的面積與實際供料需求 |
 
-目前已實作 P9、理想供料及空拍測試。後續各版的邊界、理論讀取量和四人分工見 [Ablation 實驗規劃](docs/ablation.md)。
+各版的實作、實際讀取量、瓶頸與比較結論見 [Ablation 實驗結果](docs/ablation.md)。
 
 ## Evaluation 與本次實測
 
@@ -118,9 +150,9 @@ Get-Content build/conv3x3_parallel/all_summary.csv
 | 運算與面積 | Yosys [RTL 統計](results/rtl.rpt) 和 [area](results/area.rpt) | 9 個乘法、8 個加法。映射後 3463 cells，29192.9984 µm² |
 | 時序 | OpenSTA [timing](results/timing.rpt) | 20 ns 下 setup slack +12.59603 ns，hold slack +0.18309 ns |
 | 估算速度 | 由最小 setup slack 換算週期 | 合成後估算 Fmax 135.063 MHz，尚未佈線 |
-| 記憶體與系統 | 後續由限速模型與 buffer 記錄讀取量、stall 和整張圖總週期 | 待實作。gaps 只用於測試空拍 |
+| 記憶體與系統 | 限速來源、RTL buffer、window 和輸出逐點比對 | P9 搭配 M0 / M1 / M2 在 24 bits/cycle 下為 2701 / 961 / 1025 拍 |
 
-本次環境為 Windows、Python 3.10.5、NumPy 1.24.2、Icarus Verilog 12.0 devel、Yosys 0.72+25（6655329b6）、OpenSTA 3.2.0。不同工具版本可能改變映射和時序數字。詳細算式與比較範圍見 [Evaluation](docs/evaluation.md)。
+本次環境為 Windows、Python 3.10.5、NumPy 1.24.2、Yosys 0.72+25（6655329b6）、OpenSTA 3.2.0。原始 P9 快照使用 Icarus Verilog 12.0 devel，完整實驗使用 OSS CAD Suite 內的 14.0 devel。不同工具版本可能改變映射和時序數字。詳細算式與比較範圍見 [Evaluation](docs/evaluation.md)。
 
 ## 專案結構與閱讀順序
 
@@ -128,10 +160,10 @@ Get-Content build/conv3x3_parallel/all_summary.csv
 | --- | --- |
 | [model](model/golden.py) 和 [tb](tb/tb_conv3x3.sv) | Python 產生預期結果，testbench 從原圖抽取 window、比對輸出和計時 |
 | [examples](examples/) 和 [灰階讀寫](model/grayscale.py) | 實際照片、不對稱權重、影像格式轉換與 RTL 結果顯示 |
-| [rtl/core](rtl/core/conv3x3_parallel.v) 和 [rtl/memory](rtl/memory/README.md) | 可替換的運算核心與後續供料模組 |
+| [rtl/core](rtl/core/) 和 [rtl/memory](rtl/memory/README.md) | 可替換的運算核心與供料模組 |
 | [config](config/) 和 [scripts](scripts/run.py) | 共用元件庫、時序約束與執行流程 |
-| [results](results/) 和本機 build/ | results 保留已核對的基準報告，build 接收每次重跑產物 |
-| [docs](docs/architecture.md) | 資料流、檔案樹、如何加一個新核心與實驗分工 |
+| [results](results/) 和本機 build/ | results 根目錄保留 P9 快照，ablation 子目錄放實驗報告，build 放可再生產物 |
+| [docs](docs/architecture.md) | 資料流、檔案樹、架構與實驗設計 |
 
 討論時可依序讀[規格](docs/specification.md)、[架構與接手方式](docs/architecture.md)、[實驗項目](docs/ablation.md)和[評估方法](docs/evaluation.md)。兩份早期討論各自保留原文，部分範例含其他尺寸、環境和假設數字。
 

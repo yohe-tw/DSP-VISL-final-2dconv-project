@@ -1,7 +1,9 @@
 # run.py substitutes the core name. All paths are relative to the Git root.
-read_verilog rtl/core/@CORE@.v
+read_verilog @SOURCES@
+@PARAMETERS@
 hierarchy -check -top @CORE@
 proc
+flatten -noscopeinfo
 opt
 tee -o build/@CORE@/rtl.rpt stat -width
 

@@ -79,6 +79,12 @@ lane 6  X[2,0]   bits 55:48    lane 7  X[2,1]   lane 8  X[2,2]  bits 71:64
 
 這四層是組合邏輯深度。樹內沒有 pipeline register，只有輸出暫存器，因此 latency 為 1 cycle，連續供料的 initiation interval（II）為 1。合成後工具可重排運算、合併等值位元，RTL 的四層不等於最終只有四個 standard cell。
 
+## U2 雙路和系統介面
+
+U2 每次交易包含同一輸出列相鄰的兩個 window，起始欄為 0、2、…、28。window[71:0] 放左窗，window[143:72] 放右窗。共用一組 72-bit weights，out_data[31:0] 回傳左點、[63:32] 回傳右點，兩者皆為 signed INT32，共用 valid。450 筆交易共輸出 900 點。外部輸出端假設能每拍接收兩點。
+
+接上 [conv_front](../rtl/memory/README.md) 時，以 src_valid、src_ready 和 read_count 決定每拍實際讀取量，頻寬模式整張圖固定。系統開始計時時包含組成第一個窗口的時間。
+
 ## 比較條件
 
-正式基準共用 [SKY130 HD TT](../config/sky130/README.md) 與 [timing.sdc](../config/timing.sdc)。目前只合成 core，外部準備 window 和保存權重的成本未計入。後續若加入 buffer，另列系統範圍的結果。具體計時和面積定義見[評估方法](evaluation.md)。
+正式基準共用 [SKY130 HD TT](../config/sky130/README.md) 與 [timing.sdc](../config/timing.sdc)。分別量測單獨 core 與包含供料器的 system。外部儲存、記憶體位址來源和載入權重的成本未計入。具體計時和面積定義見[評估方法](evaluation.md)。

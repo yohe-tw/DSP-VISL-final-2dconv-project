@@ -1,0 +1,10 @@
+# Link the two previously mapped blocks without resynthesizing either one.
+read_liberty -lib -ignore_miss_func @LIB@
+read_verilog @SOURCES@
+@PARAMETERS@
+hierarchy -check -top @CORE@
+flatten -noscopeinfo
+check -assert
+select -assert-none t:$*
+tee -o build/@CORE@/area.rpt stat -liberty @LIB@
+write_verilog -noattr -noexpr build/@CORE@/mapped.v

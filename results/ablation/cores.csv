@@ -1,0 +1,7 @@
+id,lanes,multipliers,latency,ii,frame_cycles,compute_px_cycle,effective_px_cycle,target_mpx_s,estimated_mpx_s,estimated_mpx_s_mm2,top,cells,dff,liberty,area_um2,period_ns,setup_slack_ns,hold_slack_ns,estimated_fmax_mhz,buffers_added,electrical_violations,setup_from,setup_to,hold_from,hold_to
+P1,1,1,9,9,8100,0.111111,0.111111,5.5556,12.0289,898.66,conv3x3_fold1,1498,197,sky130_fd_sc_hd__tt_025C_1v80.lib,13385.3376,20.0,10.76297,0.11569,108.26,126,0,_2318_,_2385_,rst,in_ready
+P3,1,3,3,3,2700,0.333333,0.333333,16.6667,29.756,1707.37,conv3x3_fold3,2082,163,sky130_fd_sc_hd__tt_025C_1v80.lib,17427.9648,20.0,8.79774,0.12245,89.268,149,0,_3507_,_3540_,rst,in_ready
+P9,1,9,1,1,900,1.0,1.0,50.0,135.063,4626.55,conv3x3_parallel,3463,21,sky130_fd_sc_hd__tt_025C_1v80.lib,29192.9984,20.0,12.59603,0.18309,135.063,0,0,window[4],_6902_,rst,_6883_
+S2,1,9,2,1,901,1.0,0.99889,49.9445,124.6835,4588.62,conv3x3_pipe2,3778,178,sky130_fd_sc_hd__tt_025C_1v80.lib,27172.3104,20.0,11.98861,0.17991,124.822,0,0,_7183_,_7283_,rst,_7283_
+S4,1,9,4,1,903,1.0,0.996678,49.8339,193.4302,6190.76,conv3x3_pipe4,3642,317,sky130_fd_sc_hd__tt_025C_1v80.lib,31244.9664,20.0,14.84736,0.17812,194.075,0,0,_6597_,_6680_,rst,in_ready
+U2,2,18,1,1,450,2.0,2.0,100.0,227.522,4183.76,conv3x3_unfold2,6699,65,sky130_fd_sc_hd__tt_025C_1v80.lib,54382.1568,20.0,11.20964,0.18309,113.761,0,0,window[72],_13317_,rst,_13331_

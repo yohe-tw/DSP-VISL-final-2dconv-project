@@ -4,13 +4,14 @@
 `ifndef CORE
     `define CORE conv3x3_parallel
 `endif
-module tb_conv3x3;
+module tb_conv3x3 #(parameter LANES=1);
     localparam W = 32, OW = W-2, N = OW*OW;
     reg clk = 0, rst = 1;
     reg in_valid = 0;
-    reg [71:0] window, weights;
+    reg [72*LANES-1:0] window;
+    reg [71:0] weights;
     wire in_ready, out_valid;
-    wire signed [31:0] out_data;
+    wire [32*LANES-1:0] out_data;
 
     `CORE dut (.clk(clk), .rst(rst), .in_valid(in_valid), .in_ready(in_ready),
                .window(window), .weights(weights), .out_valid(out_valid), .out_data(out_data));
@@ -23,12 +24,14 @@ module tb_conv3x3;
     integer sent = 0, received = 0, cycle = 0;
     integer first_out = -1, last_out = -1;
     integer idle = 0, blocked = 0;
-    integer i, r, c, fd;
-    reg held = 0, gaps, baseline, prev_fire = 0;
+    integer i, r, c, fd, lane, latency, ii, next_ready = 0;
+    reg held = 0, gaps, prev_fire = 0;
+    reg signed [31:0] sample;
 
     initial begin
         gaps = $test$plusargs("gaps");
-        baseline = $test$plusargs("baseline");
+        if (!$value$plusargs("latency=%d",latency)) latency = 0;
+        if (!$value$plusargs("ii=%d",ii)) ii = 0;
         if ($test$plusargs("wave")) begin
             $dumpfile("wave.vcd");
             $dumpvars(0, tb_conv3x3);
@@ -52,32 +55,39 @@ module tb_conv3x3;
                 if (in_valid) begin
                     r = sent / OW;
                     c = sent % OW;
-                    for (i=0; i<9; i=i+1)
-                        window[8*i +: 8] = image[(r+i/3)*W + c+i%3];
+                    for (lane=0; lane<LANES; lane=lane+1)
+                        for (i=0; i<9; i=i+1)
+                            window[72*lane+8*i +: 8] = image[(r+i/3)*W + c+lane+i%3];
                 end
             end
             @(posedge clk);
             if ((^in_ready === 1'bx) || (^out_valid === 1'bx))
                 $fatal(1, "Unknown handshake at cycle %0d", cycle);
-            if (baseline && (!in_ready || out_valid != prev_fire))
-                $fatal(1, "Expected always-ready, latency=1 at cycle %0d", cycle);
+            if (ii && in_ready != (cycle >= next_ready))
+                $fatal(1, "Wrong in_ready for II=%0d at cycle %0d", ii, cycle);
+            if (latency && out_valid != (received < sent && cycle == accepted_at[received]+latency))
+                $fatal(1, "Wrong out_valid for latency=%0d at cycle %0d",latency,cycle);
             held = in_valid && !in_ready;
             prev_fire = in_valid && in_ready;
             if (held) blocked = blocked + 1;
             if (!in_valid && sent < N) idle = idle + 1;
             if (prev_fire) begin
                 accepted_at[sent] = cycle;
-                sent = sent + 1;
+                sent = sent + LANES;
+                next_ready = cycle + ii;
             end
             if (out_valid) begin
                 if (received >= sent) $fatal(1, "Unexpected output at cycle %0d", cycle);
-                if ((^out_data === 1'bx) || out_data !== expected[received])
-                    $fatal(1, "Mismatch row=%0d col=%0d expected=%0d actual=%0d cycle=%0d",
-                           received/OW, received%OW, $signed(expected[received]), out_data, cycle);
-                $fdisplay(fd, "%08x", out_data);
                 if (received == 0) first_out = cycle;
                 last_out = cycle;
-                received = received + 1;
+                for (lane=0; lane<LANES; lane=lane+1) begin
+                    sample = out_data[32*lane +: 32];
+                    if ((^sample === 1'bx) || sample !== expected[received])
+                        $fatal(1, "Mismatch row=%0d col=%0d expected=%0d actual=%0d cycle=%0d",
+                               received/OW, received%OW, $signed(expected[received]), sample, cycle);
+                    $fdisplay(fd, "%08x", sample);
+                    received = received + 1;
+                end
             end
             if (cycle >= 100*N)
                 $fatal(1, "Timeout sent=%0d received=%0d", sent, received);

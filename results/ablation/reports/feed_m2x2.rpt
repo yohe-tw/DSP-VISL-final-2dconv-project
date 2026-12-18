@@ -1,0 +1,152 @@
+
+7. Printing statistics.
+
+=== feed_m2x2 ===
+
+        +----------Local Count, excluding submodules.
+        |
+       31 wires
+      869 wire bits
+       18 public wires
+      848 public wire bits
+       10 ports
+      228 port bits
+       23 cells
+        2   $add_5
+        3   $dffe_32
+        1   $dffe_512
+        1   $eq_5
+        2   $ge_32
+        5   $logic_and_1
+        2   $logic_not_1
+        1   $logic_or_1
+        1   $not_1
+        2   $reduce_and_2
+        1   $sdffe_1
+        2   $sdffe_5
+
+
+
+4. Printing statistics.
+
+=== feed_m2x2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+      132        - wires
+      962        - wire bits
+       52        - public wires
+      882        - public wire bits
+       10        - ports
+      228        - port bits
+      672  17360.4 cells
+        5   25.024   sky130_fd_sc_hd__a21oi_1
+        2   12.512   sky130_fd_sc_hd__a31oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        3   18.768   sky130_fd_sc_hd__and3_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+       80  600.576   sky130_fd_sc_hd__buf_4
+       11  220.211   sky130_fd_sc_hd__dfxtp_1
+      544 1.63E+04   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        7   26.275   sky130_fd_sc_hd__nor2_1
+        9   45.043   sky130_fd_sc_hd__nor3_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        1    7.507   sky130_fd_sc_hd__o21a_1
+        1    7.507   sky130_fd_sc_hd__o21bai_1
+
+   Chip area for module '\feed_m2x2': 17360.400000
+     of which used for sequential elements: 16555.878400 (95.37%)
+
+
+OpenSTA 3.2.0 GITDIR-NOT Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+=== Clock and constraint coverage ===
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+Clock                   Period          Waveform
+----------------------------------------------------
+clk                      20.00        0.00     10.00
+=== Worst setup path ===
+Startpoint: window_ready (input port clocked by clk)
+Endpoint: _627_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+       Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------
+              0.10000    0.00000    0.00000   clock clk (rise edge)
+                         0.00000    0.00000   clock network delay (ideal)
+                         0.50000    0.50000 ^ input external delay
+   0.00246    0.10000    0.00000    0.50000 ^ window_ready (in)
+              0.10000    0.00000    0.50000 ^ _036_/SLEEP (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.00656    0.04916    0.07083    0.57083 v _036_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+              0.04916    0.00000    0.57083 v _067_/B (sky130_fd_sc_hd__nor4b_1)
+   0.00998    0.52562    0.48470    1.05553 ^ _067_/Y (sky130_fd_sc_hd__nor4b_1)
+              0.52562    0.00000    1.05553 ^ _070_/D (sky130_fd_sc_hd__and4_1)
+   0.00836    0.10820    0.30270    1.35822 ^ _070_/X (sky130_fd_sc_hd__and4_1)
+              0.10820    0.00000    1.35822 ^ _072_/C (sky130_fd_sc_hd__and3_1)
+   0.01555    0.16527    0.25127    1.60950 ^ _072_/X (sky130_fd_sc_hd__and3_1)
+              0.16527    0.00000    1.60950 ^ _046_/D (sky130_fd_sc_hd__and4_1)
+   0.00253    0.05437    0.20343    1.81292 ^ _046_/X (sky130_fd_sc_hd__and4_1)
+              0.05437    0.00000    1.81292 ^ _049_/B (sky130_fd_sc_hd__nor3_1)
+   0.00168    0.03777    0.04273    1.85565 v _049_/Y (sky130_fd_sc_hd__nor3_1)
+              0.03777    0.00000    1.85565 v _627_/D (sky130_fd_sc_hd__dfxtp_1)
+                                    1.85565   data arrival time
+
+              0.10000   20.00000   20.00000   clock clk (rise edge)
+                         0.00000   20.00000   clock network delay (ideal)
+                         0.00000   20.00000   clock reconvergence pessimism
+                                   20.00000 ^ _627_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                        -0.09452   19.90548   library setup time
+                                   19.90548   data required time
+-----------------------------------------------------------------------------------
+                                   19.90548   data required time
+                                   -1.85565   data arrival time
+-----------------------------------------------------------------------------------
+                                   18.04983   slack (MET)
+
+
+=== Worst hold path ===
+Startpoint: rst (input port clocked by clk)
+Endpoint: src_ready (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.10000    0.10000 ^ input external delay
+   0.00000    0.10000 ^ rst (in)
+   0.07245    0.17245 v _037_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00000    0.17245 v src_ready (out)
+              0.17245   data arrival time
+
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+   0.05000    0.05000   output external delay
+              0.05000   data required time
+---------------------------------------------------------------
+              0.05000   data required time
+             -0.17245   data arrival time
+---------------------------------------------------------------
+              0.12245   slack (MET)
+
+
+worst slack max 18.04983
+worst slack min 0.12245
+=== Electrical violations ===

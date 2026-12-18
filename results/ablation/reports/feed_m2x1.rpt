@@ -1,0 +1,151 @@
+
+7. Printing statistics.
+
+=== feed_m2x1 ===
+
+        +----------Local Count, excluding submodules.
+        |
+       30 wires
+      772 wire bits
+       18 public wires
+      752 public wire bits
+       10 ports
+      156 port bits
+       22 cells
+        2   $add_5
+        3   $dffe_24
+        1   $dffe_512
+        1   $eq_5
+        2   $ge_32
+        4   $logic_and_1
+        2   $logic_not_1
+        1   $logic_or_1
+        1   $not_1
+        2   $reduce_and_2
+        1   $sdffe_1
+        2   $sdffe_5
+
+
+
+4. Printing statistics.
+
+=== feed_m2x1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+      129        - wires
+      863        - wire bits
+       50        - public wires
+      784        - public wire bits
+       10        - ports
+      156        - port bits
+      661 1.71E+04 cells
+        5   25.024   sky130_fd_sc_hd__a21oi_1
+        1    8.758   sky130_fd_sc_hd__a41oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        2   12.512   sky130_fd_sc_hd__and3_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+       79  593.069   sky130_fd_sc_hd__buf_4
+       11  220.211   sky130_fd_sc_hd__dfxtp_1
+      536 1.61E+04   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        8   30.029   sky130_fd_sc_hd__nor2_1
+        7   35.034   sky130_fd_sc_hd__nor3_1
+        2   12.512   sky130_fd_sc_hd__nor4_1
+        1    10.01   sky130_fd_sc_hd__nor4bb_1
+        2   15.014   sky130_fd_sc_hd__o21a_1
+        1    7.507   sky130_fd_sc_hd__o21bai_1
+
+   Chip area for module '\feed_m2x1': 17107.657600
+     of which used for sequential elements: 16315.648000 (95.37%)
+
+
+OpenSTA 3.2.0 GITDIR-NOT Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+=== Clock and constraint coverage ===
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+Clock                   Period          Waveform
+----------------------------------------------------
+clk                      20.00        0.00     10.00
+=== Worst setup path ===
+Startpoint: window_ready (input port clocked by clk)
+Endpoint: _074_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+       Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------
+              0.10000    0.00000    0.00000   clock clk (rise edge)
+                         0.00000    0.00000   clock network delay (ideal)
+                         0.50000    0.50000 ^ input external delay
+   0.00246    0.10000    0.00000    0.50000 ^ window_ready (in)
+              0.10000    0.00000    0.50000 ^ _034_/SLEEP (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.00659    0.04928    0.07093    0.57093 v _034_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+              0.04928    0.00000    0.57093 v _067_/B (sky130_fd_sc_hd__nor4bb_1)
+   0.00998    0.48407    0.44871    1.01964 ^ _067_/Y (sky130_fd_sc_hd__nor4bb_1)
+              0.48407    0.00000    1.01964 ^ _037_/D (sky130_fd_sc_hd__and4_1)
+   0.00835    0.10768    0.29753    1.31717 ^ _037_/X (sky130_fd_sc_hd__and4_1)
+              0.10768    0.00000    1.31717 ^ _039_/D (sky130_fd_sc_hd__and4_1)
+   0.01407    0.15343    0.27987    1.59704 ^ _039_/X (sky130_fd_sc_hd__and4_1)
+              0.15343    0.00000    1.59704 ^ _040_/C (sky130_fd_sc_hd__and3_1)
+   0.00509    0.07170    0.18816    1.78520 ^ _040_/X (sky130_fd_sc_hd__and3_1)
+              0.07170    0.00000    1.78520 ^ _042_/A2 (sky130_fd_sc_hd__o21a_1)
+   0.00167    0.03354    0.09852    1.88372 ^ _042_/X (sky130_fd_sc_hd__o21a_1)
+              0.03354    0.00000    1.88372 ^ _074_/D (sky130_fd_sc_hd__dfxtp_1)
+                                    1.88372   data arrival time
+
+              0.10000   20.00000   20.00000   clock clk (rise edge)
+                         0.00000   20.00000   clock network delay (ideal)
+                         0.00000   20.00000   clock reconvergence pessimism
+                                   20.00000 ^ _074_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                        -0.04354   19.95646   library setup time
+                                   19.95646   data required time
+-----------------------------------------------------------------------------------
+                                   19.95646   data required time
+                                   -1.88372   data arrival time
+-----------------------------------------------------------------------------------
+                                   18.07274   slack (MET)
+
+
+=== Worst hold path ===
+Startpoint: rst (input port clocked by clk)
+Endpoint: src_ready (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.10000    0.10000 ^ input external delay
+   0.00000    0.10000 ^ rst (in)
+   0.07245    0.17245 v _035_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00000    0.17245 v src_ready (out)
+              0.17245   data arrival time
+
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+   0.05000    0.05000   output external delay
+              0.05000   data required time
+---------------------------------------------------------------
+              0.05000   data required time
+             -0.17245   data arrival time
+---------------------------------------------------------------
+              0.12245   slack (MET)
+
+
+worst slack max 18.07274
+worst slack min 0.12245
+=== Electrical violations ===
