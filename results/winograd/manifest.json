@@ -1,0 +1,130 @@
+{
+  "commit": "d21c3613d6b34c14cbe70358e5d6c64468f55cb9",
+  "args": {
+    "jobs": 4,
+    "sim_only": false
+  },
+  "schedule": {
+    "conv3x3_fold1": [
+      1,
+      9,
+      9
+    ],
+    "conv3x3_fold3": [
+      1,
+      3,
+      3
+    ],
+    "conv3x3_parallel": [
+      1,
+      1,
+      1
+    ],
+    "conv3x3_pipe2": [
+      1,
+      2,
+      1
+    ],
+    "conv3x3_pipe4": [
+      1,
+      4,
+      1
+    ],
+    "conv3x3_unfold2": [
+      2,
+      1,
+      1
+    ],
+    "wino_tile": [
+      4,
+      4,
+      4
+    ],
+    "conv3x3_wino4": [
+      2,
+      0,
+      0
+    ],
+    "conv3x3_wino12": [
+      2,
+      1,
+      1
+    ],
+    "conv3x3_wino6": [
+      2,
+      2,
+      2
+    ]
+  },
+  "tools": {
+    "iverilog": {
+      "sha256": "6d84be4052a92cf7184c7149506f5db6ac251f99e438a96ae3ce33f326e2ff9d",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-1650-gea1f4fe28-dirty)"
+    },
+    "vvp": {
+      "sha256": "9f6d770762b5e77d81216e5f21a634028a9ee062a724eeb116980bdb6cb110cc",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1650-gea1f4fe28-dirty)"
+    },
+    "yosys": {
+      "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+      "version": "Yosys 0.72+30 (git sha1 dd2fec0f2, Release)"
+    },
+    "sta": {
+      "sha256": "2a4beb261e077f678933bacb3b4ba644c8f4250b4537107b40d7690bc86e9b68",
+      "version": "3.2.0"
+    },
+    "libexec/iverilog": "14df7469e66c476db94a45e831edc33f9bfe781324a13931cda618895439d7bf",
+    "libexec/vvp": "ec053d1225427fe342607b06fda1ed90415e2d38aaa9f7dec8522583219a68b1",
+    "libexec/yosys": "85aec1f48d6f83c85f664b7d0b4b56a858d4ead7a04414d5a8332119e1092577",
+    "bin/yosys-abc": "9a47b87ed0f705246d61b289669c5540a42f31203da2c7971e35baed9fdfb4cf",
+    "libexec/yosys-abc": "24c2fc13638dad79d47a23b0c0147201966020bd117d574e80fe966c06b587a9"
+  },
+  "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:28:48) [GCC 14.3.0]",
+  "numpy": "2.4.6",
+  "hashes": {
+    "config/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "config/timing.sdc": "459547d3e6feb135e18605078dbbea422e6c444d9ac4ab739e09f54909bbb505",
+    "examples/camera32.png": "df26025a85b57c6b309ebd5d9b0a643f80056f66f17a705febb40872e0d8c722",
+    "examples/top_right.csv": "1b037656577071817142941afd18f274e840180db7610fa9519fd78b7b78491b",
+    "model/__init__.py": "1925c8854695d42fd775cc1c36150f49d512ab24b47ba598956f9598f9b5154d",
+    "model/golden.py": "08bf8a8b46060c268db2359bea20646a202dd5141e04b60a34557ac614658a02",
+    "model/grayscale.py": "f04f65e6a092be5d29b8c641d73b3c90d2c89d2ff444a9d5fa0d826f43009e74",
+    "model/inspect.html.in": "0e7f37996ea50780c010ddda33bd20f3986bbda596d2e8d0a682af1a16e9aed8",
+    "model/winograd.py": "1f6eccda72714fefea5f819c8cc86b29e8bff638fce19629aa147348394666bf",
+    "requirements.txt": "7f04170b52e68bbe6c180086948cbd38a4335f583ba77087551d9fbcc0da9cd3",
+    "rtl/common/conv_folded.v": "540af8d6b4a6593ce247f14663ef9cc821ed55ba174dd457ae500afce9f609c1",
+    "rtl/common/conv_pipelined.v": "7e582f41ba2cf07e890c4daa3d74160938c94f9ec9562bd557a3b732ec983672",
+    "rtl/common/wino_pair.v": "30c4c469d7cbb0ec9260407e0555fd13c342c352904bc6162ba21dbd9bd49f84",
+    "rtl/conv_system.v": "c9e85d9391cd6382d7385b027b06d312c7fb45a0f361be264f3df4a284aba425",
+    "rtl/core/conv3x3_fold1.v": "7cec39da4fac09348c79b41bde4bb8f9aaf7009db12c0eaf75595f881cb486be",
+    "rtl/core/conv3x3_fold3.v": "c543941e8580bdee20080e8ffe03fba72cf26db86244f3cdf9e0b0d7148e7522",
+    "rtl/core/conv3x3_parallel.v": "924e121d15f47efbc94ea3a90839018e1e4fbea0230ba0622e06297ceca6c74b",
+    "rtl/core/conv3x3_pipe2.v": "66a7725095343ccfbbcabe9e98b16a1b0b148f4e0a9ce9759a52dddd323b43ac",
+    "rtl/core/conv3x3_pipe4.v": "8dc2cec04a78339b30ec4375bb0a521b928f91a79047d9ea97a9c7b59f18d902",
+    "rtl/core/conv3x3_unfold2.v": "951abcc4ec987c02db7cdca9010a8f67ba7df60dfcbc37e738c4fcb9a470d38c",
+    "rtl/core/conv3x3_wino12.v": "895bfcf1eca706d707363c6ed55124e586c5d8c62125e3e84d7e86dc9cc55829",
+    "rtl/core/conv3x3_wino4.v": "fd60f0315a6d8f24cfebbbea342ad39bff3b0c13a1c5116992e6b790f7f1ebd6",
+    "rtl/core/conv3x3_wino6.v": "3252da6450fdced0c771e6e2027846f512899a535ba12168e65f1917ac4a09b9",
+    "rtl/core/wino_tile.v": "e107f44acb7e9fde4c8001f36fe06277409e0574a464ff64df1da01302d02b13",
+    "rtl/memory/README.md": "48bf0e108d7e8cdddeaf9f0116a5038f6772993b5011f2f6435225e29f108b93",
+    "rtl/memory/conv_front.v": "a2bfec0db2c01611abba96de5c397916f35dde21e8b047d083b01f31869da381",
+    "scripts/ablation.py": "9175fcba7b0693fc2931838b1123d861067a46ef3468c78e777ae8dc9f0a6371",
+    "scripts/compose.ys.in": "90cad94291c89d07e3f5230aa0b865677b379f965208d43a0eca240ead558339",
+    "scripts/fanout.py": "3dfbfcc5ffc4adbc47af2914936d91fc4d1e6c12d5cb05c34eeccc59034a9b47",
+    "scripts/gate_check.py": "46523f5aa4e24834d786f6d2e6c7cb1f4eb010955a4d23a7eaee991cf90491fd",
+    "scripts/plot_results.py": "a8713a4269d767baf01e913679bb725d36b2e2c836c635365c8d6584b1729e35",
+    "scripts/run.py": "a136bdb01337c3cc7e2c946881850d43167c6ca0cc31ed63c769865024d84aef",
+    "scripts/run_sim.ps1": "7fde50fab869a754122aeaf5bc3a4be782dd0902196116728de184a05ddd1873",
+    "scripts/summarize.py": "41da40ecd870dd34b6c7449902125716dd7cf66b2e005c2eef7d3d153936cb34",
+    "scripts/synth.ys.in": "d73cd9686819a00d91f0c25c91830fcff67fe41493d0f0ee61861866a620eaca",
+    "scripts/systems.py": "77c291283cb9d952462c0143135918c4dde69976965cc87f3d5038b252d5cb67",
+    "scripts/timing.tcl": "acb5baea71d443debd3fe867650a0443e148392acf94bf9fc718764e7a8dd082",
+    "scripts/winograd_report.py": "2add28fd0f235c9744ee66790505fa7d1a22c1b675e45bc25f1aa8bd49f30919",
+    "scripts/winograd_study.py": "ee2e5c78407b7e69204a4315973afa90bf0987b73db068e0fb25908e17dada92",
+    "tb/tb_conv3x3.sv": "92d70b2e1557a0a060b66b08e2211d2b839605b8c5c5dbd51d8e7c6a1cedf755",
+    "tb/tb_system.sv": "e3873c4887b7864efe4ca8d6e3cbf424f1779048981e08128702d4715a40cb12",
+    "tb/vectors/README.md": "23e2bd59936111bf57ef7a0beaaeb4cf98fdf4232e8b932d42bd7aa803e1b7ef"
+  },
+  "seed": 42136,
+  "logs": "build/<top>/{synth.log,area.rpt,timing.rpt,mapped.v}, build/<top>/[bits/]<case>/sim.log"
+}

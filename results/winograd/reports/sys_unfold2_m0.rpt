@@ -1,0 +1,213 @@
+
+
+9. Printing statistics.
+
+=== sys_unfold2_m0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+     7395        - wires
+    10134        - wire bits
+     7331        - public wires
+    10070        - public wire bits
+       10        - ports
+      219        - port bits
+     7419 6.33E+04 cells
+        1   11.261   sky130_fd_sc_hd__a2111o_1
+        1    8.758   sky130_fd_sc_hd__a2111oi_0
+        1    8.758   sky130_fd_sc_hd__a211o_1
+        8   60.058   sky130_fd_sc_hd__a211oi_1
+       24  180.173   sky130_fd_sc_hd__a21boi_0
+       24  180.173   sky130_fd_sc_hd__a21o_1
+      309 1.55E+03   sky130_fd_sc_hd__a21oi_1
+      104 1.04E+03   sky130_fd_sc_hd__a221o_1
+       17  148.893   sky130_fd_sc_hd__a22o_1
+       84  630.605   sky130_fd_sc_hd__a22oi_1
+        8   70.067   sky130_fd_sc_hd__a2bb2oi_1
+        1    8.758   sky130_fd_sc_hd__a311oi_1
+        4   35.034   sky130_fd_sc_hd__a31o_1
+       31  193.936   sky130_fd_sc_hd__a31oi_1
+      106 1.06E+03   sky130_fd_sc_hd__a32o_1
+       44   385.37   sky130_fd_sc_hd__a32oi_1
+      133  832.048   sky130_fd_sc_hd__and2_0
+       69  431.664   sky130_fd_sc_hd__and3_1
+       21  183.926   sky130_fd_sc_hd__and4_1
+        1    10.01   sky130_fd_sc_hd__and4b_1
+      141 1.06E+03   sky130_fd_sc_hd__buf_4
+      154  578.054   sky130_fd_sc_hd__clkinv_1
+       71 1.42E+03   sky130_fd_sc_hd__dfxtp_1
+      144 4.32E+03   sky130_fd_sc_hd__edfxtp_1
+       47  294.032   sky130_fd_sc_hd__lpflow_inputiso1p_1
+      248 1.55E+03   sky130_fd_sc_hd__lpflow_isobufsrc_1
+      773 7.74E+03   sky130_fd_sc_hd__maj3_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       14  140.134   sky130_fd_sc_hd__mux2i_1
+     1070 4.02E+03   sky130_fd_sc_hd__nand2_1
+      211 1.32E+03   sky130_fd_sc_hd__nand2b_1
+      186  930.893   sky130_fd_sc_hd__nand3_1
+        1    7.507   sky130_fd_sc_hd__nand3b_1
+       46  287.776   sky130_fd_sc_hd__nand4_1
+      396 1.49E+03   sky130_fd_sc_hd__nor2_1
+       61  381.616   sky130_fd_sc_hd__nor2b_1
+      111  555.533   sky130_fd_sc_hd__nor3_1
+        2   15.014   sky130_fd_sc_hd__nor3b_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        3   30.029   sky130_fd_sc_hd__o211a_1
+       18   135.13   sky130_fd_sc_hd__o211ai_1
+       43   322.81   sky130_fd_sc_hd__o21a_1
+      268 1.34E+03   sky130_fd_sc_hd__o21ai_0
+        5   50.048   sky130_fd_sc_hd__o21ba_1
+       14  105.101   sky130_fd_sc_hd__o21bai_1
+        3   33.782   sky130_fd_sc_hd__o221a_1
+        3   26.275   sky130_fd_sc_hd__o221ai_1
+        5   43.792   sky130_fd_sc_hd__o22a_1
+       17  106.352   sky130_fd_sc_hd__o22ai_1
+        1    8.758   sky130_fd_sc_hd__o2bb2ai_1
+       15  131.376   sky130_fd_sc_hd__o31a_1
+        6   45.043   sky130_fd_sc_hd__o31ai_1
+        2   20.019   sky130_fd_sc_hd__o32a_1
+       22  137.632   sky130_fd_sc_hd__or3_1
+        1    7.507   sky130_fd_sc_hd__or4_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+     1123 9.84E+03   sky130_fd_sc_hd__xnor2_1
+      387 8.72E+03   sky130_fd_sc_hd__xnor3_1
+      685    6E+03   sky130_fd_sc_hd__xor2_1
+      126    3E+03   sky130_fd_sc_hd__xor3_1
+
+   Chip area for module '\sys_unfold2_m0': 63273.184000
+     of which used for sequential elements: 5745.510400 (9.08%)
+
+
+OpenSTA 3.2.0 cff148051c Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+=== Clock and constraint coverage ===
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+Clock                   Period          Waveform
+----------------------------------------------------
+clk                      20.00        0.00     10.00
+=== Worst setup path ===
+Startpoint: front._0931_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: core._13317_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+       Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------
+              0.10000    0.00000    0.00000   clock clk (rise edge)
+                         0.00000    0.00000   clock network delay (ideal)
+              0.10000    0.00000    0.00000 ^ front._0931_/CLK (sky130_fd_sc_hd__edfxtp_1)
+   0.03979    0.36336    0.57503    0.57503 ^ front._0931_/Q (sky130_fd_sc_hd__edfxtp_1)
+              0.36336    0.00000    0.57503 ^ core._11582_/B (sky130_fd_sc_hd__nand2_1)
+   0.00632    0.09454    0.12993    0.70495 v core._11582_/Y (sky130_fd_sc_hd__nand2_1)
+              0.09454    0.00000    0.70495 v core._11583_/C (sky130_fd_sc_hd__maj3_1)
+   0.00754    0.09296    0.39458    1.09953 v core._11583_/X (sky130_fd_sc_hd__maj3_1)
+              0.09296    0.00000    1.09953 v core._11643_/B (sky130_fd_sc_hd__xor3_1)
+   0.00755    0.09657    0.39476    1.49429 v core._11643_/X (sky130_fd_sc_hd__xor3_1)
+              0.09657    0.00000    1.49429 v core._11695_/B (sky130_fd_sc_hd__xnor3_1)
+   0.00754    0.09315    0.37871    1.87300 v core._11695_/X (sky130_fd_sc_hd__xnor3_1)
+              0.09315    0.00000    1.87300 v core._11733_/B (sky130_fd_sc_hd__xor3_1)
+   0.00755    0.09632    0.39484    2.26784 v core._11733_/X (sky130_fd_sc_hd__xor3_1)
+              0.09632    0.00000    2.26784 v core._11740_/B (sky130_fd_sc_hd__maj3_1)
+   0.00966    0.10368    0.38892    2.65677 v core._11740_/X (sky130_fd_sc_hd__maj3_1)
+              0.10368    0.00000    2.65677 v core._11761_/B (sky130_fd_sc_hd__xnor3_1)
+   0.00669    0.08873    0.37505    3.03181 v core._11761_/X (sky130_fd_sc_hd__xnor3_1)
+              0.08873    0.00000    3.03181 v core._11765_/B (sky130_fd_sc_hd__xnor2_1)
+   0.00555    0.06953    0.15203    3.18384 v core._11765_/Y (sky130_fd_sc_hd__xnor2_1)
+              0.06953    0.00000    3.18384 v core._11783_/A_N (sky130_fd_sc_hd__nand2b_1)
+   0.00743    0.07275    0.17444    3.35829 v core._11783_/Y (sky130_fd_sc_hd__nand2b_1)
+              0.07275    0.00000    3.35829 v core._11784_/C (sky130_fd_sc_hd__maj3_1)
+   0.00632    0.08651    0.37959    3.73787 v core._11784_/X (sky130_fd_sc_hd__maj3_1)
+              0.08651    0.00000    3.73787 v core._11785_/C (sky130_fd_sc_hd__maj3_1)
+   0.00607    0.08481    0.38199    4.11986 v core._11785_/X (sky130_fd_sc_hd__maj3_1)
+              0.08481    0.00000    4.11986 v core._11786_/A2 (sky130_fd_sc_hd__o21ai_0)
+   0.00710    0.25612    0.24352    4.36338 ^ core._11786_/Y (sky130_fd_sc_hd__o21ai_0)
+              0.25612    0.00000    4.36338 ^ core._11788_/A1 (sky130_fd_sc_hd__a21oi_1)
+   0.00607    0.09772    0.13038    4.49375 v core._11788_/Y (sky130_fd_sc_hd__a21oi_1)
+              0.09772    0.00000    4.49375 v core._11789_/A2 (sky130_fd_sc_hd__o21ai_0)
+   0.00708    0.25541    0.24820    4.74195 ^ core._11789_/Y (sky130_fd_sc_hd__o21ai_0)
+              0.25541    0.00000    4.74195 ^ core._12598_/B (sky130_fd_sc_hd__xnor2_1)
+   0.00541    0.17132    0.17148    4.91344 ^ core._12598_/Y (sky130_fd_sc_hd__xnor2_1)
+              0.17132    0.00000    4.91344 ^ core._12616_/A (sky130_fd_sc_hd__xnor3_1)
+   0.00754    0.09328    0.45009    5.36353 v core._12616_/X (sky130_fd_sc_hd__xnor3_1)
+              0.09328    0.00000    5.36353 v core._12638_/B (sky130_fd_sc_hd__xor3_1)
+   0.00646    0.09137    0.38637    5.74990 v core._12638_/X (sky130_fd_sc_hd__xor3_1)
+              0.09137    0.00000    5.74990 v core._12640_/B (sky130_fd_sc_hd__xor2_1)
+   0.00679    0.07744    0.17212    5.92202 v core._12640_/X (sky130_fd_sc_hd__xor2_1)
+              0.07744    0.00000    5.92202 v core._12765_/A1 (sky130_fd_sc_hd__o21a_1)
+   0.00678    0.05451    0.21161    6.13362 v core._12765_/X (sky130_fd_sc_hd__o21a_1)
+              0.05451    0.00000    6.13362 v core._12766_/C (sky130_fd_sc_hd__maj3_1)
+   0.00667    0.08818    0.37657    6.51019 v core._12766_/X (sky130_fd_sc_hd__maj3_1)
+              0.08818    0.00000    6.51019 v core._12769_/C (sky130_fd_sc_hd__maj3_1)
+   0.00563    0.08265    0.37940    6.88960 v core._12769_/X (sky130_fd_sc_hd__maj3_1)
+              0.08265    0.00000    6.88960 v core._12771_/A1 (sky130_fd_sc_hd__o21ai_0)
+   0.00738    0.26376    0.26152    7.15112 ^ core._12771_/Y (sky130_fd_sc_hd__o21ai_0)
+              0.26376    0.00000    7.15112 ^ core._12772_/C (sky130_fd_sc_hd__maj3_1)
+   0.00741    0.09430    0.25740    7.40851 ^ core._12772_/X (sky130_fd_sc_hd__maj3_1)
+              0.09430    0.00000    7.40851 ^ core._12773_/A2 (sky130_fd_sc_hd__a21oi_1)
+   0.00659    0.08829    0.09423    7.50274 v core._12773_/Y (sky130_fd_sc_hd__a21oi_1)
+              0.08829    0.00000    7.50274 v core._12776_/C (sky130_fd_sc_hd__maj3_1)
+   0.00843    0.09787    0.39891    7.90165 v core._12776_/X (sky130_fd_sc_hd__maj3_1)
+              0.09787    0.00000    7.90165 v core._12781_/A1 (sky130_fd_sc_hd__o21ai_0)
+   0.03501    1.03355    0.83130    8.73296 ^ core._12781_/Y (sky130_fd_sc_hd__o21ai_0)
+              1.03355    0.00000    8.73296 ^ core._12881_/B (sky130_fd_sc_hd__nor2_1)
+   0.00168    0.12929    0.05541    8.78837 v core._12881_/Y (sky130_fd_sc_hd__nor2_1)
+              0.12929    0.00000    8.78837 v core._13317_/D (sky130_fd_sc_hd__dfxtp_1)
+                                    8.78837   data arrival time
+
+              0.10000   20.00000   20.00000   clock clk (rise edge)
+                         0.00000   20.00000   clock network delay (ideal)
+                         0.00000   20.00000   clock reconvergence pessimism
+                                   20.00000 ^ core._13317_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                        -0.13459   19.86541   library setup time
+                                   19.86541   data required time
+-----------------------------------------------------------------------------------
+                                   19.86541   data required time
+                                   -8.78837   data arrival time
+-----------------------------------------------------------------------------------
+                                   11.07704   slack (MET)
+
+
+=== Worst hold path ===
+Startpoint: rst (input port clocked by clk)
+Endpoint: front._0853_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.10000    0.10000 ^ input external delay
+   0.00000    0.10000 ^ rst (in)
+   0.04280    0.14280 v front._0636_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.00000    0.14280 v front._0853_/D (sky130_fd_sc_hd__dfxtp_1)
+              0.14280   data arrival time
+
+   0.00000    0.00000   clock clk (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ front._0853_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.03695   -0.03695   library hold time
+             -0.03695   data required time
+---------------------------------------------------------------
+             -0.03695   data required time
+             -0.14280   data arrival time
+---------------------------------------------------------------
+              0.17974   slack (MET)
+
+
+worst slack max 11.07704
+worst slack min 0.17974
+=== Electrical violations ===

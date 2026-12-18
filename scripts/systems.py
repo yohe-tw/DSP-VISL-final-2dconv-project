@@ -60,12 +60,17 @@ def simulate_system(core, mode, cases, bandwidths=BANDWIDTHS, wave=False, photo=
             actual, counts = check_frame(case, expected, output)
             if photo:
                 save_result(case, image, kernel, actual, **photo)
-            if counts["first_output"] - counts["first_window"] != latency:
+            if core == "conv3x3_wino4":
+                accepts = list(map(int, (case / "accept.txt").read_text().split()))
+                if (len(accepts) != 450 or counts["first_output"] != accepts[15]+4
+                        or counts["frame_cycles"] != accepts[-1]+4+15):
+                    raise RuntimeError(f"{case}: invalid tile schedule")
+            elif counts["first_output"] - counts["first_window"] != latency:
                 raise RuntimeError(f"{case}: unexpected core latency")
             # For a work-conserving source, only missing windows can add to the
             # gap-free processing time. This also checks the timing counter origin.
             ideal_cycles = (actual.size // lanes - 1) * ii + latency
-            if counts["frame_cycles"] != ideal_cycles + counts["starved"]:
+            if ii and counts["frame_cycles"] != ideal_cycles + counts["starved"]:
                 raise RuntimeError(f"{case}: unexplained cycles")
             rows.append(dict(core=core, memory=f"M{mode}", bits_per_cycle=bits, case=name,
                              outputs=actual.size, **counts,

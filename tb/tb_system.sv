@@ -41,7 +41,9 @@ module tb_system #(parameter MODE=0, LANES=1);
         end
     endfunction
 
+    integer trace;
     initial begin
+        trace = $fopen("accept.txt","w");
         if (!$value$plusargs("bits=%d",budget)) $fatal(1,"Pass +bits=8, 24 or 72");
         case (budget)
             8: bandwidth = 0;
@@ -91,6 +93,7 @@ module tb_system #(parameter MODE=0, LANES=1);
             if (prev_blocked) blocked = blocked + 1;
             if (sent < N && dut.window_ready && !dut.window_valid) starved = starved + 1;
             if (dut.window_valid && dut.window_ready) begin
+                $fdisplay(trace,"%0d",cycle);
                 if (sent >= N) $fatal(1,"Extra window");
                 if (sent == 0) first_window = cycle;
                 for (lane=0;lane<LANES;lane=lane+1) begin
@@ -124,6 +127,7 @@ module tb_system #(parameter MODE=0, LANES=1);
             @(posedge clk);
             if (out_valid !== 0 || dut.window_valid !== 0) $fatal(1,"Extra transfer");
         end
+        $fclose(trace);
         $fclose(fd);
         $display("PASS %0d/%0d frame_cycles=%0d reads=%0d read_cycles=%0d first_window=%0d first_output=%0d starved=%0d blocked=%0d",
                  received,N,cycle-1,reads,busy,first_window,first_output,starved,blocked);

@@ -115,6 +115,15 @@ python scripts/ablation.py --jobs 4
 
 可直接選第二條完成全流程。第一條只跑 360 組 RTL 模擬，結果在 `build/ablation/simulation.json`。第二條會再做 SKY130 映射、系統組合、STA、18 組閘級回歸，更新 [results/ablation](results/ablation/) 的 CSV、原始報告和兩張圖。可用 `--jobs 1` 降低同時執行的工作數。閘級模擬在本機以 OSS CAD Suite 內的 Icarus 14 跑得較快。
 
+## Winograd 實驗
+
+沿用相同的輸入視窗和供料方式，比較 U2 與整數 Winograd，也觀察 W6、W4 共用乘法器後的代價。固定 50 MHz 時，W12 在九組供料設定下都與 U2 同速，M1 系統面積減少 10.16%。推導與數據見 [Winograd 實驗](docs/winograd.md)。
+
+```powershell
+python scripts/winograd_study.py --sim-only
+python scripts/winograd_study.py --jobs 4
+```
+
 ## 固定規格
 
 | 項目 | 組內基準 |
