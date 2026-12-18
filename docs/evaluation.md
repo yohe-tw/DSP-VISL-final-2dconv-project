@@ -120,3 +120,14 @@ python scripts/ablation.py --jobs 4
 每次 STA 還會檢查 max_slew 和 max_capacitance。初版控制訊號有高扇出，特別是同時驅動兩列歷史暫存器的 enable。對有電氣違規的網表，[fanout.py](../scripts/fanout.py) 將 cell 驅動的內部訊號依每組最多 8 個接收腳建立非反相 sky130_fd_sc_hd__buf_4 緩衝樹，再重新統計面積及跑 STA。buffers_added 為該步新增數，系統的 total_added_buffers 包含先前模組內已加入的 buffer。原始 STA 留在該次 build 目錄的 before_buffers.rpt。
 
 最後 [gate_check.py](../scripts/gate_check.py) 從同一份 Liberty 產生功能模型，搭配映射後系統和原有 scoreboard 檢查取樣結果。這是零延遲功能模擬。時序結論來自 STA，沒有 SDF 回標、實體繞線、真實 SRAM、額外記憶體仲裁或多 corner signoff。
+
+## 7．文獻指標與功耗
+
+[文獻評估指標](metrics.md)在上述 CSV 之上加算 roofline、乘法器使用率、讀取量 ÷ 下限、晶片上儲存、AT 與 AT²、GOPS/mm²，以及影像寬度的推算模型。功耗由 [paper_metrics.py](../scripts/paper_metrics.py) 對每份映射後網表做 gate-level 模擬，用 VCD 標注 activity 後以 OpenSTA `report_power` 計算。這仍是零延遲 activity，不含 glitch、clock tree 和繞線寄生。
+
+| 輸出 | 列數 | 內容 |
+| --- | ---: | --- |
+| [cores.csv](../results/metrics/cores.csv) | 6 | 核心的 GOPS、使用率、暫存器開銷、AT、AT²、功耗與能耗 |
+| [systems.csv](../results/metrics/systems.csv) | 54 | 系統的 roofline、讀取量比值、供料器暫存、功耗與能耗 |
+| [power.csv](../results/metrics/power.csv) | 66 | 每次 gate-level 執行的 internal、switching、leakage，分 sequential 與 combinational |
+| [scaling.csv](../results/metrics/scaling.csv) | 54 | K = 3、5、7，W = 32 至 1024 的讀取量與視窗暫存 |

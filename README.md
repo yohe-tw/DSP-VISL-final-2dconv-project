@@ -154,6 +154,25 @@ python scripts/ablation.py --jobs 4
 
 本次環境為 Windows、Python 3.10.5、NumPy 1.24.2、Yosys 0.72+25（6655329b6）、OpenSTA 3.2.0。原始 P9 快照使用 Icarus Verilog 12.0 devel，完整實驗使用 OSS CAD Suite 內的 14.0 devel。不同工具版本可能改變映射和時序數字。詳細算式與比較範圍見 [Evaluation](docs/evaluation.md)。
 
+### 文獻評估指標
+
+在同一批結果上另外計算文獻常用的指標，並以 gate-level VCD 和 OpenSTA 估算功耗。方法、出處與限制見[文獻評估指標](docs/metrics.md)，數據在 [results/metrics](results/metrics/)。
+
+| 指標 | 出處 | 主要結果 |
+| --- | --- | --- |
+| Roofline 與 arithmetic intensity | Williams 2009、Zhang FPGA'15 | 54 組系統全部達到 roofline 上限的 97.6% 以上 |
+| 乘法器使用率、峰值與實測 GOPS | Sze 2020 | 24 bits/cycle 下 P9 + M0 為 33%，P9 + M1 為 94% |
+| 讀取量 ÷ 下限、晶片上儲存 | Eyeriss JSSC'17、Chen 2020 | M0 / M1 / M2 為 7.91× / 2.81× / 1.00×，M2 多用約 464 個 DFF |
+| 功耗、pJ/output、GOPS/W | Horowitz ISSCC'14、Sze 2020 | P9 核心 26.5 pJ/output。24 bits/cycle 下 P9 + M1 的 36 pJ 最低 |
+| 相同吞吐量功耗、AT、AT²、暫存器開銷 | Parhi 1999、Thompson 1979 | S4 的 AT² 為 P9 的 0.52 倍，但 10 Moutputs/s 時多耗 47% 功率 |
+| 可擴展性 | Sze 2020 | 影像寬 1024 時，M2 需約 16 kbit 列暫存 |
+
+```powershell
+python scripts/paper_metrics.py --jobs 16
+```
+
+需先執行 `python scripts/ablation.py` 產生 netlist，並在 PATH 中提供支援 `read_vcd` 的 OpenSTA。
+
 ## 專案結構與閱讀順序
 
 | 位置 | 責任 |
