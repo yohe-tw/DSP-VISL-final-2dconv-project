@@ -26,6 +26,8 @@ SCHEDULE = {
     "conv3x3_fold1": (1, 9, 9), "conv3x3_fold3": (1, 3, 3), BASE: (1, 1, 1),
     "conv3x3_pipe2": (1, 2, 1), "conv3x3_pipe4": (1, 4, 1), DUAL: (2, 1, 1),
 }
+BASE_CORES = tuple(SCHEDULE)
+SCHEDULE.update(wino_tile=(4, 4, 4), conv3x3_wino4=(2, 0, 0), conv3x3_wino12=(2, 1, 1), conv3x3_wino6=(2, 2, 2))
 LIB = Path("config/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib")
 LIB_SHA256 = "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8"
 
@@ -56,8 +58,12 @@ def core_sources(core):
         sources.append("rtl/common/conv_folded.v")
     elif core in ("conv3x3_pipe2", "conv3x3_pipe4"):
         sources.append("rtl/common/conv_pipelined.v")
+    elif core == "conv3x3_wino4":
+        sources.append("rtl/core/wino_tile.v")
     elif core == DUAL:
         sources.append(f"rtl/core/{BASE}.v")
+    elif core in ("conv3x3_wino12", "conv3x3_wino6"):
+        sources.append("rtl/common/wino_pair.v")
     return sources
 
 
@@ -66,7 +72,7 @@ def simulate(core, folder, cases, wave, photo=None):
     lanes, latency, ii = SCHEDULE.get(core, (1, 0, 0))
     output = execute([tool("iverilog"), "-g2012", "-Wall", "-s", "tb_conv3x3",
                       f"-DCORE={core}", f"-Ptb_conv3x3.LANES={lanes}",
-                      "-o", exe, *core_sources(core), "tb/tb_conv3x3.sv"],
+                      f"-Ptb_conv3x3.TILE={int(core == 'wino_tile')}", "-o", exe, *core_sources(core), "tb/tb_conv3x3.sv"],
                      log=folder / "compile.log")
     if output.strip():
         print(output)
@@ -76,6 +82,8 @@ def simulate(core, folder, cases, wave, photo=None):
         case = folder / name
         expected = write_case(case, image, kernel)
         args = [vvp, exe, f"+latency={latency}", f"+ii={ii}"]
+        if name == "restart":
+            args.append("+restart")
         if name == "gaps":
             args.append("+gaps")
         if wave:
@@ -227,7 +235,7 @@ def main():
         parser.error("Use --bits with --memory")
     if args.memory:
         from systems import build_dir, link_system, map_front, simulate_system, system_name
-        if args.core not in SCHEDULE:
+        if args.core not in SCHEDULE or args.core == "wino_tile":
             parser.error("Streaming tests require a registered core schedule")
         mode, bits = int(args.memory[1:]), args.bits or 24
         rows = simulate_system(args.core, mode, cases, (bits,), args.wave, photo)

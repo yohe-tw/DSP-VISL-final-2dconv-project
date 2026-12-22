@@ -1,0 +1,58 @@
+{
+  "horizontal": {
+    "ranges": {
+      "V": [
+        -256,
+        255
+      ],
+      "U": [
+        -384,
+        382
+      ],
+      "product": [
+        -97665,
+        98304
+      ],
+      "partial": [
+        -292740,
+        294912
+      ],
+      "scaled": [
+        -292608,
+        294912
+      ]
+    },
+    "mismatch": 0,
+    "max_abs_error": 0,
+    "indivisible": 0,
+    "frames": 1029
+  },
+  "tile": {
+    "ranges": {
+      "V": [
+        -512,
+        508
+      ],
+      "U": [
+        -1152,
+        1143
+      ],
+      "product": [
+        -585216,
+        589824
+      ],
+      "partial": [
+        -585480,
+        589824
+      ],
+      "scaled": [
+        -585216,
+        589824
+      ]
+    },
+    "mismatch": 0,
+    "max_abs_error": 0,
+    "indivisible": 0,
+    "frames": 1029
+  }
+}

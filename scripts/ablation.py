@@ -4,17 +4,16 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import sys
 
-from run import ROOT, SCHEDULE, evaluate, sample_cases, simulate
+from run import ROOT, BASE_CORES, evaluate, sample_cases, simulate
 from systems import build_dir, front_name, link_system, map_front, simulate_system, system_name
 
 
-def study(jobs, sim_only):
+def study(jobs, sim_only, cores=BASE_CORES, output="ablation"):
     cases = sample_cases()
-    cores = list(SCHEDULE)
     fronts = [(mode, lanes) for mode in range(3) for lanes in (1, 2)]
-    systems = [(c, mode) for c in cores for mode in range(3)]
+    systems = [(c, mode) for c in cores if c != "wino_tile" for mode in range(3)]
     results = {"ideal": [], "streams": [], "timing": {}}
-    out = build_dir("ablation")
+    out = build_dir(output)
     with ThreadPoolExecutor(jobs) as pool:
         core_sim = [pool.submit(simulate, c, build_dir(c), cases, False) for c in cores]
         for future in core_sim:

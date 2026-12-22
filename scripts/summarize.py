@@ -3,10 +3,10 @@ import csv
 import json
 import re
 
-from run import ROOT, SCHEDULE
+from run import ROOT, SCHEDULE, BASE_CORES
 from systems import BANDWIDTHS, front_name, system_name
 
-LABEL = dict(zip(SCHEDULE, ("P1", "P3", "P9", "S2", "S4", "U2")))
+LABEL = dict(zip(BASE_CORES, ("P1", "P3", "P9", "S2", "S4", "U2")))
 
 
 def table(dest, name, rows):
@@ -99,7 +99,7 @@ def publish(results, dest):
                             **rates(row, info[top]), utilization_pct=round(100 * rate * ii/lanes, 2),
                             input_bits_s_at_fmax=round(row["bits_per_cycle"]*info[top]["estimated_fmax_mhz"]*1e6),
                             front_um2=info[front]["area_um2"], total_added_buffers=buf, **info[top]))
-    if len(cores) != len(SCHEDULE) or len(systems) != len(cores)*len(BANDWIDTHS)*3:
+    if len(cores) != len(BASE_CORES) or len(systems) != len(cores)*len(BANDWIDTHS)*3:
         raise RuntimeError("Incomplete sweep")
     table(dest, "cores.csv", cores)
     table(dest, "systems.csv", systems)
