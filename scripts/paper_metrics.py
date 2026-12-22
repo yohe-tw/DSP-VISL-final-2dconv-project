@@ -20,12 +20,12 @@ import sys
 
 import numpy as np
 
-from run import LIB, ROOT, SCHEDULE, execute, tool, write_case, sample_cases
+from run import BASE_CORES, LIB, ROOT, SCHEDULE, execute, tool, write_case, sample_cases
 from systems import BANDWIDTHS, build_dir, system_name
 
 SRC = ROOT / "results/ablation"
 DEST = ROOT / "results/metrics"
-LABEL = dict(zip(SCHEDULE, ("P1", "P3", "P9", "S2", "S4", "U2")))
+LABEL = dict(zip(BASE_CORES, ("P1", "P3", "P9", "S2", "S4", "U2")))
 CORE = {v: k for k, v in LABEL.items()}
 PIXELS, OUTPUTS, MACS = 32*32, 900, 900*9
 OPS_PER_MAC = 2          # Eyeriss / Sze convention: 1 MAC = 1 multiply + 1 add
@@ -120,9 +120,9 @@ def measure_power(jobs):
     (DEST / "reports").mkdir(parents=True, exist_ok=True)
     if not (ROOT / "build/ablation/cells.v").exists():
         raise RuntimeError("Run `python scripts/ablation.py` first to build netlists and cell models")
-    work = [("core", c, c, None, 0, case) for c in SCHEDULE for case in ("random", "photo")]
+    work = [("core", c, c, None, 0, case) for c in BASE_CORES for case in ("random", "photo")]
     work += [("system", system_name(c, m), c, m, b, "random")
-             for c in SCHEDULE for m in range(3) for b in BANDWIDTHS]
+             for c in BASE_CORES for m in range(3) for b in BANDWIDTHS]
     with ThreadPoolExecutor(jobs) as pool:
         result = list(pool.map(gate_power, work))
     (build_dir("ablation") / "power.json").write_text(json.dumps(result, indent=2))
